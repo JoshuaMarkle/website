@@ -18,4 +18,6 @@ Nobody is omnipotent, its natural to want things to be different. Instead, be in
 
 There will be truly unavoidable tragedies within life. That's life. I'm not saying that you should be some machine and hate yourself because its hard to move past certain things. But you should acknowledge a respectable limit for any self inflicted pain and suffering.
 
-Your whole perception and understanding of the world and your own life is *internal*. You create your own highs from achieving your goals and experiencing new things. But you also create your own lows from
+Your whole perception and understanding of the world and your own life is *internal*. You create your own highs from achieving your goals and experiencing new things. But you also create your own lows from dwelling on what you can't change.
+
+So keep it simple. Figure out what is in your control, do that as well as you can, and let the rest go. Most of the time the answer was never complicated. You just have to do it.
