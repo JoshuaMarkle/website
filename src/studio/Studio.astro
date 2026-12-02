@@ -1,0 +1,75 @@
+---
+// the studio page. no WebGL stage or glass, so it opens at once; the preview uses the site's own post styles
+import '@fontsource-variable/inter/opsz.css';
+import '../styles/site.css';
+import './studio.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Studio</title>
+  </head>
+  <body class="studio">
+    <div class="app">
+      <header class="bar">
+        <a class="brand" href="/blog/" target="_blank">Studio</a>
+        <span class="where">Local only. Saves to src/content/blog/</span>
+        <span class="sp"></span>
+        <div class="tabs" role="group" aria-label="View">
+          <button type="button" data-v="list">Posts</button>
+          <button type="button" data-v="edit" aria-pressed="true">Write</button>
+          <button type="button" data-v="prev">Preview</button>
+        </div>
+        <span class="state" id="state"><i></i><span id="stateText">Loading</span></span>
+        <a class="btn" id="open" target="_blank">Open post ↗</a>
+        <button type="button" class="btn primary" id="save">Save</button>
+      </header>
+
+      <div class="cols">
+        <aside class="list" data-pane="list">
+          <button type="button" class="btn" id="new">+ New post</button>
+          <input class="search" id="q" type="search" placeholder="Search posts" aria-label="Search posts" />
+          <ul class="posts" id="posts"></ul>
+        </aside>
+
+        <section class="edit on" data-pane="edit">
+          <details class="details" id="details">
+            <summary id="sum">Details</summary>
+            <div class="fields">
+              <label class="full">Title <input id="fTitle" autocomplete="off" /></label>
+              <label>File name (the URL) <input id="fSlug" autocomplete="off" spellcheck="false" /></label>
+              <label>Tags <input id="fTags" placeholder="comma separated" autocomplete="off" /></label>
+              <label>
+                <span class="lab">Date <span class="auto" id="dateAuto"></span></span>
+                <input id="fDate" type="date" />
+              </label>
+              <label>
+                <span class="lab">Reading time <span class="auto" id="minAuto"></span></span>
+                <input id="fMin" type="number" min="1" inputmode="numeric" />
+              </label>
+              <label class="full">
+                <span class="lab">Excerpt <span class="auto" id="exAuto"></span></span>
+                <textarea id="fEx" rows="2"></textarea>
+              </label>
+              <div class="tagpicks full" id="tagPicks"></div>
+              <label class="chk"><input type="checkbox" id="fDraft" /> Draft (shows in dev only)</label>
+            </div>
+          </details>
+          <textarea class="md" id="md" spellcheck="true" aria-label="Markdown" placeholder="Write in markdown…"></textarea>
+        </section>
+
+        <section class="prev" data-pane="prev" aria-label="Preview">
+          <p class="label">Preview</p>
+          <h1 class="pt" id="pT"></h1>
+          <p class="pm" id="pM"></p>
+          <div class="prose" id="pB"></div>
+        </section>
+      </div>
+    </div>
+    <script>import './studio.js';</script>
+  </body>
+</html>

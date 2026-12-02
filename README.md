@@ -24,12 +24,13 @@ Node 22 (`.node-version` and `engines`).
 | `/blog/` | `src/pages/blog/index.astro` | Posts, with search and a filter |
 | `/blog/<slug>/` | `src/pages/blog/[slug].astro` | A post |
 | 404 | `src/pages/404.astro` | Page not found |
+| `/studio` | `src/studio/` | Writing posts. Only under `npm run dev`, never built |
 
 Projects open in a panel on the home page and have no pages of their own.
 
 ## Content
 
-**Posts** are `src/content/blog/*.md` with `title`, `date`, `minutes`, `tags`, `excerpt`, and optionally `cover` and `draft`. Drafts show in dev only. The file name is the URL. Topics in the blog filter are listed in `src/scripts/blog.js`.
+**Posts** are `src/content/blog/*.md` with `title`, `date`, `minutes`, `tags`, `excerpt`, and optionally `cover` and `draft`. Drafts show in dev only. The file name is the URL. Write them at http://localhost:4321/studio: it lists every post, edits the markdown beside a live preview, and saves the file. The date follows today while a post is a draft, and the reading time follows the word count, until you set either by hand. Topics in the blog filter are listed in `src/scripts/blog.js`.
 
 **Projects** are `src/content/projects/*.md`. See [PROJECTS.md](PROJECTS.md).
 
