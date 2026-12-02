@@ -168,10 +168,11 @@ export class Kit {
       sc.step(dt); gl.step(dt); tx.step(dt); ty.step(dt);
       pane.glow = gl.x * (o.glow ?? 1);
       if (pane.ex !== undefined && held) this.aim(pane); else if (!held && gl.x < 0.4) this.mid(pane, el);
-      // a lean stretches the way it leans
-      const st = 1 + Math.min(0.12, (Math.abs(tx.x) + Math.abs(ty.x)) * 0.004);
-      const ax = Math.abs(tx.x) >= Math.abs(ty.x);
-      const T = `translate(${tx.x.toFixed(2)}px,${ty.x.toFixed(2)}px) scale(${(sc.x * (ax ? st : 1 / Math.sqrt(st))).toFixed(4)},${(sc.x * (ax ? 1 / Math.sqrt(st) : st)).toFixed(4)})`;
+      // a lean stretches the way it leans, and thins across it. The two blend with the direction,
+      // so dragging round in a circle turns the stretch smoothly instead of flipping it between axes
+      const L2 = tx.x * tx.x + ty.x * ty.x, e = Math.min(0.12, (Math.abs(tx.x) + Math.abs(ty.x)) * 0.004);
+      const wx = L2 > 1e-6 ? (tx.x * tx.x) / L2 : 0.5, wy = 1 - wx, thin = 1 / Math.sqrt(1 + e) - 1;
+      const T = `translate(${tx.x.toFixed(2)}px,${ty.x.toFixed(2)}px) scale(${(sc.x * (1 + e * wx + thin * wy)).toFixed(4)},${(sc.x * (1 + e * wy + thin * wx)).toFixed(4)})`;
       if (T !== lastT) { el.style.transform = lastT = T; }
     });
     return { held: () => held, sc, t };

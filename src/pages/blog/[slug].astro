@@ -9,11 +9,32 @@ export async function getStaticPaths() {
 }
 const { post, next } = Astro.props;
 const { title, date, minutes, excerpt, cover } = post.data;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+// a long post gets its contents beside it: the parts, each holding its sections
+const parts = [];
+for (const h of headings) {
+  if (h.depth === 2) parts.push({ ...h, kids: [] });
+  else if (h.depth === 3 && parts.length) parts.at(-1).kids.push(h);
+  else if (h.depth === 3) parts.push({ ...h, kids: [] }); // a section before any part stands on its own
+}
+const toc = headings.filter((h) => h.depth <= 3).length >= 10 ? parts : null;
 const day = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 <Base page="post" title={`${title}, Joshua Markle`} description={excerpt}>
   <a class="back pill small" data-pill data-stay href="/blog/" aria-label="Back to the blog"><span class="lab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 4.8 7.9 12l6.9 7.2"/></svg><span>Blog</span></span></a>
+  {toc && (
+    <nav class="toc" aria-label="Contents">
+      <p class="cap">Contents</p>
+      <ol>
+        {toc.map((p) => (
+          <li class="part">
+            <a href={`#${p.slug}`}>{p.text}</a>
+            {p.kids.length > 0 && <div class="fold"><ol>{p.kids.map((k) => <li><a href={`#${k.slug}`}>{k.text}</a></li>)}</ol></div>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
   <article class="reading">
     <header class="top">
       <h1 data-fade>{title}</h1>
