@@ -42,7 +42,7 @@ export class Halo {
         float kk=max(uK,.42);
         vec2 L=(uLight-p)/kk;
         float lobe=exp(-dot(L,L)/.16)*uTouch;
-        L=mix(vec2(.12,-.5),L/max(1.,length(L)),uTouch);
+        L=mix(vec2(.12,-.5),L/max(1.,length(L)),min(uTouch,1.));
         vec2 np=p/kk;
         float n=n01(np*vec2(1.05,1.2)+vec2(0.,uTime*.05),uTime*.25);
         float n2=n01(np*2.3+11.,uTime*.35);
@@ -86,9 +86,9 @@ export class Halo {
 
     // the page is a black sheet too: at its end the light comes round the two bottom corners
     this.hem = new Pass(COMMON + BASE + /* glsl */ `
-      uniform vec4 uSheet; uniform vec2 uLight; uniform float uBleed,uAmt,uOpen,uPx;
+      uniform vec4 uSheet; uniform vec2 uLight; uniform float uBleed,uAmt,uOpen,uPx,uTouch; // touch: how much the hand moves it
       void main(){
-        vec2 P=vUv*vec2(ASPECT,1.), p=P+disp(vUv)*.6;
+        vec2 P=vUv*vec2(ASPECT,1.), p=P+disp(vUv)*.6*uTouch;
         float end=uSheet.x, in_=uSheet.y, r=uSheet.z, y=p.y-end;
         vec2 e=vec2(abs(p.x-ASPECT*.5)-ASPECT*.5+in_,in_-y)+r;
         float d=length(max(e,0.))+min(max(e.x,e.y),0.)-r;      // over nought is off the sheet
@@ -101,9 +101,9 @@ export class Halo {
         float far=min(p.x,ASPECT-p.x), corner=exp(-dot(vec2(far,up),vec2(far,up))/(.05*sm*sm));
         float keep=away*mix(.62,1.,exp(-far*far/.22));
 
-        vec2 np=p/.42, L=(uLight-p)/.42; float lobe=exp(-dot(L,L)/.16);
+        vec2 np=p/.42, L=(uLight-p)/.42; float lobe=exp(-dot(L,L)/.16)*uTouch;
         float n=n01(np*vec2(.8,1.2)+vec2(uTime*.06,uTime*.05),uTime*.25), n2=n01(np*2.1+11.,uTime*.35);
-        float spd=length(texture(uVel,vUv).xy);
+        float spd=length(texture(uVel,vUv).xy)*uTouch;
         float h=clamp(smoothstep(.40,.84,n*.74+n2*.26)*uBleed*(.55+.45*corner)+.26*corner*uBleed+lobe*uBleed*.6+min(spd*.55,.5)+.2*uOpen*side*corner,0.,1.);
 
         float ln=exp(-d*d/(uSheet.w*uSheet.w*1.6)), soft=exp(-abs(d)/(.009+.012*h)), edge=.46*ln+.26*soft;
@@ -120,7 +120,7 @@ export class Halo {
         vec3 f=.5-.5*cos(12.566*1.33*uFilm*(.62+.22*sin(way*2.1)+.12*h)/vec3(640.,540.,450.));
         c+=f*(ln*.62+.10*in1*inside)*(.35+.65*h+.4*corner)*keep*uAmt;
         o=vec4(c,smoothstep(.002,.03,v));
-      }`, { ...base, uSheet: U(new THREE.Vector4()), uBleed: U(1), uAmt: U(0), uOpen: U(0), uPx: U(0.001) }, BLEND);
+      }`, { ...base, uSheet: U(new THREE.Vector4()), uBleed: U(1), uAmt: U(0), uOpen: U(0), uPx: U(0.001), uTouch: U(0.3) }, BLEND);
   }
 
   // p: plate, x y: centre in p space, k: p-space size of one plate unit

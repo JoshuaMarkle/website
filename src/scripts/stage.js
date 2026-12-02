@@ -444,7 +444,7 @@ export class Stage {
       const b = it.b; let k = it.unit / ch;
       let x = (b.left + b.width / 2) / ch, yy = 1 - (b.top + b.height / 2) / ch;
       const o = { bleed: scheme.halo.bleed, spread: scheme.halo.spread, lean: 1.1, line: 1, amt: clamp(it.amt.x, 0, 1), leak: 1, fade: 1, rim: 0 };
-      if (it.role === 'marquee') { const s = it.plate.swell; o.bleed *= 1.15 + 0.3 * s; o.spread *= 0.74 + 0.2 * s; o.line = 0.9; o.bed = 0.14 + 0.1 * s; o.touch = 0.2; }
+      if (it.role === 'marquee') { const s = it.plate.swell; o.bleed *= 1.15 + 0.3 * s; o.spread *= 0.74 + 0.2 * s; o.line = 0.9; o.bed = 0.14 + 0.1 * s; o.touch = 1.3; }
       if (it.role === 'type') { o.bleed *= 1.2; o.spread *= 0.8; o.each = true; }
       if (it.role === 'liquid') { o.bleed *= 0.84; o.spread *= 0.9; }
       let keep = 1 - openK;
