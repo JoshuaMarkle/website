@@ -15,5 +15,16 @@
       "destination": "/home/",
       "permanent": false
     }
+  ],
+  "headers": [
+    {
+      "source": "/home/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, noimageindex, noai, noimageai"
+        }
+      ]
+    }
   ]
 }
